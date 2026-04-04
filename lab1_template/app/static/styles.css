@@ -1,0 +1,24 @@
+body {
+    font-size: 1.25rem;
+}
+
+.avatar {
+    max-width: 100%;
+}
+
+.post-page__body {
+    white-space: pre-wrap;
+}
+
+.post-page__comment-avatar {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.post-page__comment-avatar--sm {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 0.9rem;
+}

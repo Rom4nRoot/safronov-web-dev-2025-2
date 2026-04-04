@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<article class="post-page">
+    <header class="mb-4">
+        <h1 class="mb-2">{{ post.title }}</h1>
+        <p class="text-muted mb-0">
+            <span class="post-page__author">{{ post.author }}</span>
+            <span class="mx-2">·</span>
+            <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%d.%m.%Y') }}</time>
+        </p>
+    </header>
+
+    <figure class="mb-4">
+        <img class="img-fluid rounded avatar" src="{{ url_for('static', filename='images/' + post.image_id) }}" alt="{{ post.title }}">
+    </figure>
+
+    <div class="post-page__body mb-5">
+        {{ post.text }}
+    </div>
+</article>
+
+<section class="post-page__comment-form card mb-5">
+    <div class="card-body">
+        <h2 class="h5 card-title">Оставьте комментарий</h2>
+        <form method="post" action="#" class="mt-3">
+            <div class="mb-3">
+                <label for="comment-text" class="form-label visually-hidden">Текст комментария</label>
+                <textarea class="form-control" id="comment-text" name="comment" rows="4" placeholder="Ваш комментарий"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить</button>
+        </form>
+    </div>
+</section>
+
+<section class="post-page__comments" aria-label="Комментарии">
+    <h2 class="h5 mb-3">Комментарии</h2>
+    {% for comment in post.comments %}
+        <div class="d-flex mb-4 post-page__comment">
+            <div class="flex-shrink-0">
+                <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center post-page__comment-avatar">
+                    {{ comment.author[0]|upper }}
+                </div>
+            </div>
+            <div class="flex-grow-1 ms-3">
+                <h3 class="h6 mb-1">{{ comment.author }}</h3>
+                <p class="mb-2">{{ comment.text }}</p>
+                {% for reply in comment.replies|default([]) %}
+                    <div class="d-flex mt-3 ms-md-4 post-page__reply">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center post-page__comment-avatar post-page__comment-avatar--sm">
+                                {{ reply.author[0]|upper }}
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h4 class="h6 mb-1">{{ reply.author }}</h4>
+                            <p class="mb-0 small text-muted">{{ reply.text }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}
