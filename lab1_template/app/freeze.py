@@ -1,7 +1,7 @@
-"""Собирает статический сайт для GitHub Pages (Frozen-Flask)."""
 from flask_frozen import Freezer
 
-from app import app, posts_list
+from app import app
+from lab1_bp import posts_list
 
 app.config["FREEZER_RELATIVE_URLS"] = True
 app.config["FREEZER_DESTINATION"] = "build"
@@ -11,10 +11,9 @@ freezer = Freezer(app)
 
 
 @freezer.register_generator
-def post():
-    """Имя функции = endpoint Flask для /posts/<int:index>."""
+def lab1_post_routes():
     for i in range(len(posts_list())):
-        yield {"index": i}
+        yield "lab1.post", {"index": i}
 
 
 if __name__ == "__main__":

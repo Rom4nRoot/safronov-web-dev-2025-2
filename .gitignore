@@ -1,4 +1,6 @@
 __pycache__
+.pytest_cache
+.idea
 ve
 .venv-ci
 lab1_template/app/build

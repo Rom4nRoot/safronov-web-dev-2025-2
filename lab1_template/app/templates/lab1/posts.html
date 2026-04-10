@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'lab1/base.html' %}
 
 {% block content %}
     <h1 class="my-5">Последние посты</h1>
@@ -12,7 +12,7 @@
                         <p class="card-text">
                             {{ post.text | truncate(100) }}
                         </p>
-                        <a href="{{ url_for('post', index=loop.index0) }}" class="btn btn-primary">Читать дальше &rarr;</a>
+                        <a href="{{ url_for('lab1.post', index=loop.index0) }}" class="btn btn-primary">Читать дальше &rarr;</a>
                     </div>
                     <div class="card-footer text-muted">
                         Опубликовано {{ post.date.strftime('%d.%m.%Y') }}.

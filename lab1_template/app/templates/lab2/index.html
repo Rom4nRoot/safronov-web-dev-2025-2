@@ -1,0 +1,13 @@
+{% extends 'lab2/base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Лабораторная работа №2</h1>
+<p>Flask: данные запроса, формы, валидация номера телефона.</p>
+<ul>
+  <li><a href="{{ url_for('lab2.url_params') }}">Параметры URL</a></li>
+  <li><a href="{{ url_for('lab2.headers_page') }}">Заголовки запроса</a></li>
+  <li><a href="{{ url_for('lab2.cookies_page') }}">Cookie</a></li>
+  <li><a href="{{ url_for('lab2.form_params') }}">Параметры формы</a></li>
+  <li><a href="{{ url_for('lab2.phone') }}">Проверка телефона</a></li>
+</ul>
+{% endblock %}

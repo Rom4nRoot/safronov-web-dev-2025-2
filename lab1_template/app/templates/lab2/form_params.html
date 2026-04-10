@@ -1,0 +1,27 @@
+{% extends 'lab2/base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Параметры формы</h1>
+<form method="post" class="mb-4">
+  <div class="mb-3">
+    <label class="form-label" for="f_name">Имя</label>
+    <input type="text" class="form-control" id="f_name" name="name" placeholder="Иван">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="f_city">Город</label>
+    <input type="text" class="form-control" id="f_city" name="city" placeholder="Москва">
+  </div>
+  <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% if fields %}
+<h2 class="h5">Отправленные поля</h2>
+<table class="table table-bordered">
+  <thead><tr><th>Имя поля</th><th>Значение</th></tr></thead>
+  <tbody>
+    {% for name, val in fields %}
+    <tr><td>{{ name }}</td><td>{{ val }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

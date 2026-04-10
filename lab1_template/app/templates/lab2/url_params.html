@@ -1,0 +1,17 @@
+{% extends 'lab2/base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Параметры URL</h1>
+{% if params %}
+<table class="table table-bordered">
+  <thead><tr><th>Имя</th><th>Значение</th></tr></thead>
+  <tbody>
+    {% for name, val in params %}
+    <tr><td>{{ name }}</td><td>{{ val }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">Параметров нет. Добавьте их в адресной строке, например <code>?a=1&amp;b=тест</code>.</p>
+{% endif %}
+{% endblock %}
