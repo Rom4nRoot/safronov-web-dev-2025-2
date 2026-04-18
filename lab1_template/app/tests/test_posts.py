@@ -151,8 +151,10 @@ def test_labs_hub_lists_labs(client):
     assert response.status_code == 200
     assert "Лабораторная №1" in response.text
     assert "Лабораторная №2" in response.text
+    assert "Лабораторная №3" in response.text
     assert "/lab1/" in response.text
     assert "/lab2/" in response.text
+    assert "/lab3/" in response.text
 
 
 def test_lab2_index_ok(client):
