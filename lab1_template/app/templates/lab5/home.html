@@ -1,0 +1,66 @@
+{% extends 'lab5/base.html' %}
+{% block content %}
+<h1 class="mb-3">Пользователи</h1>
+<div class="table-responsive">
+  <table class="table table-bordered table-striped align-middle">
+    <thead>
+      <tr>
+        <th>№</th>
+        <th>ФИО</th>
+        <th>Роль</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ user.full_name }}</td>
+        <td>{{ user.role_name }}</td>
+        <td class="d-flex flex-wrap gap-2">
+          {% if lab5_can(RIGHT_VIEW_USERS, user.id) %}
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('lab5.user_detail', user_id=user.id) }}">Просмотр</a>
+          {% endif %}
+          {% if lab5_can(RIGHT_EDIT_USERS, user.id) %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('lab5.user_edit', user_id=user.id) }}">Редактирование</a>
+          {% endif %}
+          {% if lab5_can(RIGHT_DELETE_USERS, user.id) %}
+          <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ user.id }}">
+            Удаление
+          </button>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if lab5_can(RIGHT_CREATE_USERS) %}
+<a class="btn btn-success" href="{{ url_for('lab5.user_create') }}">Создание пользователя</a>
+{% endif %}
+
+{% for user in users %}
+  {% if lab5_can(RIGHT_DELETE_USERS, user.id) %}
+  <div class="modal fade" id="deleteModal{{ user.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Подтверждение удаления</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Вы уверены, что хотите удалить пользователя {{ user.full_name }}?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Нет</button>
+          <form method="post" action="{{ url_for('lab5.user_delete', user_id=user.id) }}">
+            <button type="submit" class="btn btn-danger">Да</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+{% endfor %}
+{% endblock %}

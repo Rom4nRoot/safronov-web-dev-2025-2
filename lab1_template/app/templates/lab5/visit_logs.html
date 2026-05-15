@@ -1,0 +1,39 @@
+{% extends 'lab5/base.html' %}
+{% block content %}
+<h1 class="mb-3">Журнал посещений</h1>
+<div class="mb-3 d-flex gap-2">
+  <a class="btn btn-outline-primary btn-sm" href="{{ url_for('lab5_reports.pages_report') }}">Отчёт по страницам</a>
+  <a class="btn btn-outline-primary btn-sm" href="{{ url_for('lab5_reports.users_report') }}">Отчёт по пользователям</a>
+</div>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Пользователь</th>
+      <th>Страница</th>
+      <th>Дата</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ loop.index + (page - 1) * 10 }}</td>
+      <td>{{ item.visitor }}</td>
+      <td>{{ item.path }}</td>
+      <td>{{ item.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<nav>
+  <ul class="pagination">
+    <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for('lab5_reports.logs_index', page=page-1) }}">Назад</a>
+    </li>
+    <li class="page-item disabled"><span class="page-link">Страница {{ page }} из {{ total_pages }}</span></li>
+    <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for('lab5_reports.logs_index', page=page+1) }}">Вперёд</a>
+    </li>
+  </ul>
+</nav>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'lab5/base.html' %}
+{% block content %}
+<h1 class="mb-3">Отчёт по пользователям</h1>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Пользователь</th>
+      <th>Количество посещений</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{% if row.first_name %}{{ row.last_name }} {{ row.first_name }} {{ row.middle_name or '' }}{% else %}Неаутентифицированный пользователь{% endif %}</td>
+      <td>{{ row.visits }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a class="btn btn-outline-success" href="{{ url_for('lab5_reports.users_report_export') }}">Экспорт в CSV</a>
+{% endblock %}

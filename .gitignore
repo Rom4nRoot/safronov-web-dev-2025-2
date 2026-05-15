@@ -4,3 +4,4 @@ __pycache__
 ve
 .venv-ci
 lab1_template/app/build
+lab1_template/app/instance

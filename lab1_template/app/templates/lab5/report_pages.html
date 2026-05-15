@@ -1,0 +1,23 @@
+{% extends 'lab5/base.html' %}
+{% block content %}
+<h1 class="mb-3">Отчёт по страницам</h1>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Страница</th>
+      <th>Количество посещений</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ row.path }}</td>
+      <td>{{ row.visits }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a class="btn btn-outline-success" href="{{ url_for('lab5_reports.pages_report_export') }}">Экспорт в CSV</a>
+{% endblock %}
