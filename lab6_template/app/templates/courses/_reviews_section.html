@@ -1,0 +1,34 @@
+<section class="reviews mb-5">
+    <div class="d-flex align-items-center mb-3">
+        <h2 class="mb-0 text-uppercase font-weight-bold">Отзывы</h2>
+        <a href="{{ url_for('courses.reviews', course_id=course.id) }}" class="btn btn-outline-dark btn-sm ms-auto">
+            Все отзывы
+        </a>
+    </div>
+
+    {% if reviews %}
+        {% for review in reviews %}
+            {% include 'courses/_review_item.html' %}
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">Пока нет отзывов.</p>
+    {% endif %}
+
+    <div class="mt-4">
+        {% if current_user.is_authenticated %}
+            {% if user_review %}
+                <h5 class="mb-3">Ваш отзыв</h5>
+                {% set review = user_review %}
+                {% include 'courses/_review_item.html' %}
+            {% else %}
+                {% set form_id = form_id | default('main') %}
+                {% include 'courses/_review_form.html' %}
+            {% endif %}
+        {% else %}
+            <p class="text-muted">
+                <a href="{{ url_for('auth.login', next=request.full_path) }}">Войдите</a>,
+                чтобы оставить отзыв.
+            </p>
+        {% endif %}
+    </div>
+</section>

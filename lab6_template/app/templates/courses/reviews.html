@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% from 'pagination.html' import render_pagination %}
+
+{% block content %}
+<div class="container my-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('courses.index') }}">Каталог</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('courses.show', course_id=course.id) }}">{{ course.name }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Отзывы</li>
+        </ol>
+    </nav>
+
+    <h1 class="mb-4 text-uppercase font-weight-bold">Отзывы о курсе «{{ course.name }}»</h1>
+
+    <form class="row g-3 align-items-end mb-4" method="get">
+        <div class="col-md-6">
+            <label for="sort" class="form-label">Порядок сортировки</label>
+            <select class="form-select" id="sort" name="sort">
+                {% for key, label in sort_options.items() %}
+                    <option value="{{ key }}" {% if key == sort %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-dark w-100">Применить</button>
+        </div>
+    </form>
+
+    {% if reviews %}
+        {% for review in reviews %}
+            {% include 'courses/_review_item.html' %}
+        {% endfor %}
+        {{ render_pagination(pagination, 'courses.reviews', {'course_id': course.id, 'sort': sort}) }}
+    {% else %}
+        <p class="text-muted">Пока нет отзывов.</p>
+    {% endif %}
+
+    <div class="mt-4">
+        {% if current_user.is_authenticated %}
+            {% if user_review %}
+                <h5 class="mb-3">Ваш отзыв</h5>
+                {% set review = user_review %}
+                {% include 'courses/_review_item.html' %}
+            {% else %}
+                {% set form_id = 'all' %}
+                {% include 'courses/_review_form.html' %}
+            {% endif %}
+        {% else %}
+            <p class="text-muted">
+                <a href="{{ url_for('auth.login', next=request.full_path) }}">Войдите</a>,
+                чтобы оставить отзыв.
+            </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

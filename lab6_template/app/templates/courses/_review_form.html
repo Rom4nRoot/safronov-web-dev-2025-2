@@ -1,0 +1,19 @@
+<form method="post" action="{{ url_for('courses.create_review', course_id=course.id) }}" class="card">
+    <div class="card-body">
+        <h5 class="card-title">Оставить отзыв</h5>
+        <input type="hidden" name="next" value="{{ request.full_path }}">
+        <div class="mb-3">
+            <label for="rating-{{ form_id }}" class="form-label">Оценка</label>
+            <select class="form-select" id="rating-{{ form_id }}" name="rating" required>
+                {% for value, label in rating_choices %}
+                    <option value="{{ value }}" {% if value == 5 %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="text-{{ form_id }}" class="form-label">Текст отзыва</label>
+            <textarea class="form-control" id="text-{{ form_id }}" name="text" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark">Отправить отзыв</button>
+    </div>
+</form>
