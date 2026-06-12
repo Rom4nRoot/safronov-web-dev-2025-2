@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% from 'pagination.html' import render_pagination %}
+
+{% block title %}Каталог книг | Электронная библиотека{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 text-center">Каталог книг</h1>
+
+    <div class="row g-4">
+        {% for book in books %}
+            <div class="col-md-6">
+                <div class="card book-card h-100 shadow-sm">
+                    <div class="row g-0">
+                        <div class="col-4">
+                            {% if book.cover %}
+                                <img src="{{ book.cover.url }}" class="img-fluid rounded-start book-cover" alt="{{ book.title }}">
+                            {% else %}
+                                <div class="book-cover-placeholder rounded-start">Нет обложки</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-8">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ book.title }}</h5>
+                                <p class="card-text small text-muted mb-1">
+                                    {{ book.genres | map(attribute='name') | join(', ') }}
+                                </p>
+                                <p class="card-text small mb-1"><strong>Год:</strong> {{ book.year }}</p>
+                                <p class="card-text small mb-1">
+                                    <strong>Оценка:</strong>
+                                    {% if book.average_rating is not none %}
+                                        {{ '%.1f' | format(book.average_rating) }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                    ({{ book.reviews_count }} рец.)
+                                </p>
+                                <div class="btn-group btn-group-sm mt-2" role="group">
+                                    <a href="{{ url_for('books.show', book_id=book.id) }}" class="btn btn-outline-primary" title="Просмотр">👁</a>
+                                    {% if current_user.is_authenticated and current_user.has_role(ROLE_ADMIN, ROLE_MODERATOR) %}
+                                        <a href="{{ url_for('books.edit', book_id=book.id) }}" class="btn btn-outline-secondary" title="Редактирование">✏️</a>
+                                    {% endif %}
+                                    {% if current_user.is_authenticated and current_user.has_role(ROLE_ADMIN) %}
+                                        <button type="button" class="btn btn-outline-danger" title="Удалить"
+                                                data-bs-toggle="modal" data-bs-target="#deleteModal{{ book.id }}">🗑</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if current_user.is_authenticated and current_user.has_role(ROLE_ADMIN) %}
+                {% include 'books/_delete_modal.html' %}
+            {% endif %}
+        {% else %}
+            <div class="col-12">
+                <p class="text-center text-muted">Книги не найдены.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-4">
+        {{ render_pagination(pagination, request.endpoint) }}
+    </div>
+
+    {% if current_user.is_authenticated and current_user.has_role(ROLE_ADMIN) %}
+        <div class="text-center mt-4">
+            <a href="{{ url_for('books.new') }}" class="btn btn-primary btn-lg">Добавить книгу</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -5,6 +5,9 @@
       <sourceFolder url="file://$MODULE_DIR$/lab1_template/.venv-ci/lib64/python3.14/site-packages" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/lab6_template" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/lab6_template/ve/lib64/python3.14/site-packages" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/exam" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/exam/ve/lib/python3.14/site-packages" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/exam/ve/lib64/python3.14/site-packages" isTestSource="false" />
     </content>
     <orderEntry type="jdk" jdkName="Python 3.14" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />

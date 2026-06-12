@@ -1,0 +1,40 @@
+.book-cover {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.book-cover-large {
+    max-height: 400px;
+    object-fit: contain;
+}
+
+.book-cover-placeholder {
+    width: 100%;
+    height: 180px;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.book-card:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+.book-description h1,
+.book-description h2,
+.book-description h3 {
+    margin-top: 1rem;
+}
+
+.review-text {
+    white-space: pre-wrap;
+}
+
+.EasyMDEContainer {
+    margin-bottom: 1rem;
+}

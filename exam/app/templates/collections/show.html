@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ collection.name }} | Мои подборки{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">{{ collection.name }}</h1>
+
+    <div class="row g-4">
+        {% for book in collection.books %}
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="row g-0">
+                        <div class="col-4">
+                            {% if book.cover %}
+                                <img src="{{ book.cover.url }}" class="img-fluid rounded-start book-cover" alt="{{ book.title }}">
+                            {% else %}
+                                <div class="book-cover-placeholder rounded-start">Нет обложки</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-8">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ book.title }}</h5>
+                                <p class="card-text small text-muted">{{ book.author }}</p>
+                                <p class="card-text small">{{ book.year }} · {{ book.genres | map(attribute='name') | join(', ') }}</p>
+                                <a href="{{ url_for('books.show', book_id=book.id) }}" class="btn btn-sm btn-outline-primary">Просмотр</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p class="text-muted">В подборке пока нет книг.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="{{ url_for('collections.index') }}" class="btn btn-secondary mt-4">Назад к подборкам</a>
+</div>
+{% endblock %}

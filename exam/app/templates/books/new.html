@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'books/_form.html' import book_form %}
+
+{% block title %}Добавление книги | Электронная библиотека{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Добавление книги</h1>
+    {{ book_form(book, genres, genre_ids, is_edit) }}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof EasyMDE !== 'undefined') {
+            new EasyMDE({
+                element: document.getElementById('short_description'),
+                spellChecker: false,
+                status: false,
+            });
+        }
+    });
+</script>
+{% endblock %}
