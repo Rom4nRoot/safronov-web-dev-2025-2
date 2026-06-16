@@ -44,7 +44,7 @@ class BookRepository:
             year=2024,
             publisher='',
             author='',
-            pages=0,
+            pages=1,
         )
 
     def create_book(self, title, short_description, year, publisher, author, pages, genre_ids, commit=True):
